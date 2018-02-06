@@ -8,3 +8,13 @@ upper threshold:15000
 nGene:
 upper threshold:5000
 lower threshold:500
+
+Notes on Risso 2017
+Mean expression level (μ) and the probability of dropouts (π) are modelled in terms of observed sample-level and gene-level covariates.
+- Sample levels (matrix X): include covariates that induce variation of interest, such as cell types, or covariates that induce unwanted variation, such as batch or quality control (QC) measure
+- PCA correlate to technical effects ( esp. first two PCs) 
+- Clustering similar to Seurat ( instead of PCA, using ZINB-WAVE)
+- Some of these effects, e.g., sequencing depth, can be captured by a global-scaling factor (usually referred to as size factor). Other more complex, non-linear effects, such as those collectively known as batch effects, require more sophisti- cated normalization
+- ZINB-WaVE can be directly applied to unnormalized read counts. (including batch effects in the same model used for dimensionality reduction, without the need for prior data normalization.)
+-recover low dimensional
+- TC normalization worked best for PCA ( if more than 60% zeros, the performance would be impeded) 
